@@ -118,7 +118,7 @@ class PublicController extends Controller
      */
     public function searchFormations(Request $request)
     {
-        $query = Formation::with(['structure.user'])
+        $query = Formation::with(['structure.user' , 'formateur.user'])
             ->where('status', 'valide');
 
         // Filtres de recherche

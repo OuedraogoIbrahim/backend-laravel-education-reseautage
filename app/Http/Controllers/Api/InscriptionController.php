@@ -39,10 +39,10 @@ class InscriptionController extends Controller
 
         if ($existingInscription->exists()) {
             $status = $existingInscription->first()->status;
-            $message = $status === 'en_attente' 
+            $message = $status === 'en_attente'
                 ? 'Vous avez déjà une demande d\'inscription en attente pour ce ' . ($request->type_inscription === 'cours_appui' ? 'cours' : 'formation')
                 : 'Vous êtes déjà inscrit à ce ' . ($request->type_inscription === 'cours_appui' ? 'cours' : 'formation');
-            
+
             return response()->json([
                 'message' => $message,
                 'error' => 'duplicate_inscription'
